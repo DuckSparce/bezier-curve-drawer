@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bezier Curve Drawing</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="controls">
+    <h2>Bezier Curve Drawing</h2>
+    <div class="checkbox-container">
+      <input type="checkbox" id="matrixMethodCheckbox" style="height:20px; width:20px;">
+      <p>Draw using matrix method.</p>
+    </div>
+    
+    <div class="control-group">
+      <label for="steps-input">Curve Steps:</label>
+      <input type="number" id="steps-input" min="10" max="1000" value="50">
+      <p>Higher values = smoother curve (10-1000)</p>
+    </div>
+
+    <div class="control-group">
+      <h3>Add Control Points</h3>
+      <p>Click on the canvas to add points, or use coordinates:</p>
+      
+      <label for="x-coordinate">X Coordinate:</label>
+      <input type="number" id="x-coordinate" step="0.1" max="1000" min="-1000">
+      
+      <label for="y-coordinate">Y Coordinate:</label>
+      <input type="number" id="y-coordinate" step="0.1" max="1000" min="-1000">
+      
+      <button onclick="addPointManually()">Add Point</button>
+    </div>
+    
+    <div class="control-group">
+      <h3>Control Points</h3>
+      <button onclick="clearAllPoints()" style="background-color:var(--danger-color);">Clear All Points</button>
+      <p><i>Drag points to reorder. Double-click canvas to add points.</i></p>
+      <div id="control-points-list"></div>
+    </div>
+
+    <div class="control-group">
+      <details>
+        <summary class="summary-heading">Curve Points in Range</summary>
+        <div class="param-inputs">
+          <div class="checkbox-container">
+            <input type="checkbox" id="rangeOnlyCheckbox" style="height:20px; width:20px;">
+            <p>Only draw curve in parameter range (otherwise draws full curve)</p>
+          </div>
+          
+          <label for="t1">t1:</label>
+          <input type="number" id="t1" step="0.01" min="0" max="1" value="0.1">
+          
+          <label for="t2">t2:</label>
+          <input type="number" id="t2" step="0.01" min="0" max="1" value="0.2">
+          
+          <p>Adjust the parameter range to use only a portion of the curve between these values.</p>
+          
+          <div class="curve-points-container">
+            <h4>Curve Points in Range</h4>
+            <div id="curve-points-list" class="curve-points-list">
+              <p class="empty-message">Add control points to generate curve points.</p>
+            </div>
+          </div>
+        </div>
+      </details>
+    </div>
+    
+    <div class="control-group">
+      <details>
+        <summary class="summary-heading">Bezier Matrix Block Viewer</summary>
+        <div class="matrix-inputs">
+          <p>View a specific block of the Bezier coefficient matrix (matrix method).</p>
+          
+          <div class="matrix-coordinate-inputs">
+            <div class="matrix-coordinate">
+              <h4>Top-Left Corner</h4>
+              <div class="coordinate-group">
+                <label for="tl-row">Row:</label>
+                <input type="number" id="tl-row" min="0" value="0">
+              </div>
+              <div class="coordinate-group">
+                <label for="tl-col">Column:</label>
+                <input type="number" id="tl-col" min="0" value="0">
+              </div>
+            </div>
+            
+            <div class="matrix-coordinate">
+              <h4>Bottom-Right Corner</h4>
+              <div class="coordinate-group">
+                <label for="br-row">Row:</label>
+                <input type="number" id="br-row" min="0" value="2">
+              </div>
+              <div class="coordinate-group">
+                <label for="br-col">Column:</label>
+                <input type="number" id="br-col" min="0" value="2">
+              </div>
+            </div>
+          </div>
+          
+          <button id="show-matrix-block">Show Matrix Block</button>
+          
+          <div id="matrix-block-container" class="matrix-block-container">
+            <p class="empty-message">Matrix will appear here.</p>
+          </div>
+        </div>
+      </details>
+    </div>
+    
+    <div class="control-group">
+      <h3>Tips</h3>
+      <ul>
+        <li>Use the mouse wheel to zoom in/out</li>
+        <li>Drag the canvas to move around</li>
+        <li>Hold and drag control points to move them</li>
+        <li>Double-click canvas to add a point</li>
+        <li>Drag control points in the list to reorder them</li>
+        <li>At least 2 points are needed for a curve</li>
+      </ul>
+    </div>
+  </div>
+  
+  <div id="canvas-container">
+    <canvas id="canvas" height="1000px" width="1500px"></canvas>
+  </div>
+  
+  <script src="script.js"></script>
+</body>
+</html>
